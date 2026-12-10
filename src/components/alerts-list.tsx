@@ -3,6 +3,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { BellRing, Phone } from "lucide-react";
 import Link from "next/link";
+import { useSyncExternalStore } from "react";
 import { dismissAlertAction } from "@/app/actions/appointments";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,6 +14,10 @@ import { useAction } from "@/hooks/use-action";
 import { fmtDate, fmtRange } from "@/lib/time";
 import type { AlertRow } from "@/types/database";
 
+const noopSubscribe = () => () => {};
+/** false on the server and during hydration, true afterwards. */
+const useHydrated = () => useSyncExternalStore(noopSubscribe, () => true, () => false);
+
 function relative(startIso: string) {
   const mins = Math.round((Date.parse(startIso) - Date.now()) / 60000);
   if (mins < 60) return `in ${Math.max(mins, 0)} min`;
@@ -21,7 +26,10 @@ function relative(startIso: string) {
 }
 
 export function AlertsList({ initial }: { initial: AlertRow[] }) {
-  const { data = initial, isFetching, dataUpdatedAt } = useAlerts(initial);
+  const { data = initial, isFetching } = useAlerts(initial);
+  // The sidebar badge starts a fetch on this same query at page load. Showing "updating…" on the
+  // first client render would not match the server HTML (hydration error), so wait until hydrated.
+  const hydrated = useHydrated();
   const client = useQueryClient();
   const { run, pending } = useAction();
 
@@ -33,7 +41,7 @@ export function AlertsList({ initial }: { initial: AlertRow[] }) {
   return (
     <div className="space-y-3">
       <p className="text-xs text-muted-foreground" aria-live="polite">
-        {data.length} unconfirmed · refreshes every 60 seconds{isFetching ? " · updating…" : dataUpdatedAt ? "" : ""}
+        {data.length} unconfirmed · refreshes every 60 seconds{hydrated && isFetching ? " · updating…" : ""}
       </p>
       {data.length === 0 ? (
         <EmptyState title="All clear" description="No requested appointments are starting within 24 hours without confirmation." />
