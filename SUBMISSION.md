@@ -11,8 +11,8 @@
   Supabase project. Free Supabase projects pause after about a week without traffic; if the first
   sign-in hangs or errors, that is almost certainly why, and it needs a minute after being resumed.
 - The first commit in the history is the whole initial build, committed at once. I started committing
-  in steps late, which I should have done from day one. Everything after `353d391`is committed as it 
-  happened. `docs/plan.md` and `docs/ai-prompts.md`describe the order I actually built things in,
+  in steps late, which I should have done from day one. Everything after `353d391` is committed as it
+  happened. `docs/plan.md` and `docs/ai-prompts.md` describe the order I actually built things in,
   in place of the commit log.
 - There is no sign-up page, on purpose. Staff accounts are created by the seed script
   and the role is read from the `profiles` table. See decision 8 in `docs/decisions.md`.

@@ -32,11 +32,25 @@ Roughly in order:
 - First `git push` was blocked by GitHub's secret scanning because `supabase/.temp/` from the local
   Supabase CLI had been committed. Untracked and ignored it.
 - Deployed to Vercel.
+- Final check of the live site found a React hydration error on the alerts page (the "updating…" text
+  rendered on the first client render but not in the server HTML). Fixed by waiting until after hydration.
 
 ## Estimate vs actual
 
-TODO (yours): the brief suggests about 12 hours. Put your own estimate and the real time per session here.
-I do not have your clock, so I have not guessed it.
+The brief budgets about 12 hours. I spent about 5 hours 30 minutes in total:
+
+| Area | Time |
+|---|---|
+| Setup, Next.js config, Supabase integration | 30 min |
+| Schema, relationships, constraints, RLS | 1 h |
+| Auth and role-based access | 40 min |
+| Scheduling, availability, double-booking prevention | 1 h |
+| Lifecycle, supporting providers, notes, timeline | 1 h |
+| Dashboard, filters, alerts, CSV export | 45 min |
+| UI polish, testing, debugging, docs | 45 min |
+
+That is well under the budget, which is partly why the stretch items were not attempted: I used the spare
+time on verification and deployment problems instead (the list above).
 
 ## What I cut, or did not do
 
