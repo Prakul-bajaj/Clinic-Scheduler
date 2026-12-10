@@ -25,3 +25,6 @@ Application: input shape validation (Zod), UI hints (disabled buttons), error wo
 
 ## What breaks first at 100×
 `search_appointments` uses `ILIKE '%…%'` on patient name plus `count(*) over ()` – needs a `pg_trgm` index and keyset pagination. The weekly no-show function scans appointments per week; add a summary table or materialised view. `appointment_events` grows fastest – partition by month. RLS on `provider_on_appointment` runs a subquery per row; at scale denormalise provider ids onto events/notes.
+
+## Privileges (migrations 0003, 0007, 0008)
+Clients (`authenticated`) get `SELECT` on tables and `EXECUTE` on an explicit list of functions; `anon` gets nothing. `service_role` is granted everything in `public` by `0008` (hosted projects do not do this by default), except `UPDATE`, `DELETE` and `TRUNCATE` on `appointment_events`, so even the seed key cannot rewrite history.

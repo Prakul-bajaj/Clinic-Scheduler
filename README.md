@@ -19,10 +19,10 @@ cp .env.example .env.local      # fill in the Supabase URL, anon key, service-ro
 ### 1. Database migrations
 Create a Supabase project, then either:
 - **CLI:** `supabase link --project-ref <ref> && supabase db push`, or
-- **SQL editor:** run `supabase/migrations/0001…0007_*.sql` in order.
+- **SQL editor:** run `supabase/migrations/0001…0008_*.sql` in order.
 
 Migrations: `0001` schema/constraints · `0002` helpers + triggers · `0003` RLS + privileges ·
-`0004` slot RPCs · `0005` appointment/notes/alert RPCs · `0006` read RPCs · `0007` function grants (keep last).
+`0004` slot RPCs · `0005` appointment/notes/alert RPCs · `0006` read RPCs · `0007` function grants · `0008` `service_role` grants (hosted projects need these before the seed script works).
 
 ### 2. Seed demo data
 ```bash
@@ -45,9 +45,9 @@ Other scripts: `npm run lint`, `npm run typecheck`, `npm test`, `npm run gen:typ
 > builds without a live database. Regenerate it with `npm run gen:types` against your project.
 
 ### Deploy
-Vercel: import the repo, set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
+Live: https://clinicscheduler.vercel.app/. To deploy your own: Vercel, import the repo, set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
 `NEXT_PUBLIC_CLINIC_TIMEZONE`. Do **not** add the service-role key. In Supabase Auth settings disable public
-sign-ups (users are created only by the seed/admin script).
+sign-ups (users are created only by the seed/admin script; there is deliberately no sign-up page, see `docs/decisions.md` #8).
 
 ## Demo credentials (demo only)
 Password for every account: `Clinic#Demo2026`
@@ -112,7 +112,7 @@ Requested ──confirm (front desk)──▶ Confirmed ──check in (provider
 ## Tests
 `npm test` runs Vitest:
 - `tests/db/safeguards.test.ts` – applies the real migrations to an in-process Postgres (PGlite + `btree_gist`) with `anon`/`authenticated`/`service_role` roles and RLS, covering double booking, transition rules, timeline immutability, provider isolation, notes, reassignment, recurring-slot reporting and caps, search/pagination, and alert dismissal/reappearance (by moving appointment times).
-- `tests/db/concurrency.test.ts` – a true two-connection race for the same slot. PGlite is single-connection, so this runs only against a real Postgres: `TEST_DATABASE_URL=postgresql://… npm test` (needs migrations + seed). **It is skipped by default and has not been run in this repository's CI/dev environment.**
+- `tests/db/concurrency.test.ts` – a true two-connection race for the same slot. PGlite is single-connection, so this runs only against a real Postgres: `TEST_DATABASE_URL=postgresql://… npm test` (needs migrations + seed). It is skipped by default. I ran it against a local Supabase stack and it passes.
 - `tests/unit/*` – CSV injection escaping, Zod schemas, timezone helpers, login throttle, error translation.
 
 ### Manual test plan (against a seeded project)
