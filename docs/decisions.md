@@ -39,7 +39,7 @@
 - **Chose:** Staff accounts are created by the seed script or in the Supabase dashboard. The role is read from `public.profiles`.
 - **Rejected:** A public sign-up page with a "front desk / provider" choice. Also an invite flow.
 - **Why:** The brief says people sign in; it never says they register. A sign-up form that picks a role is a way to make yourself front desk. An invite or admin "create staff" screen is the right answer for a real clinic, but it is a feature of its own, so it is on the next-steps list.
-- **Loose end:** Supabase's own sign-up endpoint is still enabled on the project. Someone can create an auth user, but with no profile row they have no role and every query returns nothing. I would switch it off in the dashboard.
+- **Loose end, now closed:** Supabase's own sign-up endpoint was still enabled after deployment. Someone could create an auth user, but with no profile row they would have had no role and every query returned nothing. I switched it off in the Supabase dashboard afterwards; the project's auth settings now report sign-up as disabled.
 
 ## Decision 9 – One Next.js app on Vercel, not Render plus Vercel
 - **Chose:** The whole app on Vercel, Supabase for data and auth.

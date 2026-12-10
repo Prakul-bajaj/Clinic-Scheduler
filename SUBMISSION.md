@@ -15,7 +15,7 @@
   happened. `docs/plan.md` and `docs/ai-prompts.md` describe the order I actually built things in,
   in place of the commit log.
 - There is no sign-up page, on purpose. Staff accounts are created by the seed script
-  and the role is read from the `profiles` table. See decision 8 in `docs/decisions.md`.
+  (public sign-up is also switched off in Supabase) and the role is read from the `profiles` table. See decision 8 in `docs/decisions.md`.
 - The data is demo data (about 3 weeks of slots, 46 appointments, notes, supporting providers, a few
   Requested appointments inside the next 24 hours so the alerts page has something in it).
 
@@ -90,6 +90,6 @@ by default).
 - **`src/types/database.ts` is maintained by hand** instead of generated, because I wanted the project to
   build without a live database. It can drift from the migrations.
 - **Search uses `ILIKE '%…%'`.** Fine at this size, a seq scan at 100x.
-- **Public sign-up is still switched on in the Supabase project settings.** A stranger can create an
-  auth user, but with no `profiles` row they have no role, so every query and function refuses them.
-  I would still turn it off.
+- **Account provisioning is manual.** Sign-up is switched off in the Supabase settings, so a new staff
+  member exists only if I run the seed script or add them in the dashboard. Fine for a demo, not for
+  a real clinic (see "next" above).
