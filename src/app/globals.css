@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/* Palette: light  bg #F8FAFC · card #FFFFFF · accent #0F766E · text #0F172A / #64748B · border #E2E8F0
+            dark   bg #0B1220 · sidebar #111827 · card #1E293B · accent #14B8A6 · text #F1F5F9 / #94A3B8 · border #334155 */
+:root {
+  color-scheme: light;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --ring: #14b8a6;
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --secondary: #f0fdfa;
+  --secondary-foreground: #115e59;
+  --destructive: #dc2626;
+  --success: #16a34a;
+  --warning: #d97706;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #334155;
+  --sidebar-muted: #64748b;
+  --sidebar-accent: #f0fdfa;
+  --brand-from: #0d9488;
+  --brand-to: #0f766e;
+  --on-brand: #ffffff;
+  --glow-1: rgb(20 184 166 / 0.09);
+  --glow-2: rgb(59 130 246 / 0.05);
+  --chart-brand: #0f766e;
+  --chart-grid: #e2e8f0;
+  --chart-axis: #64748b;
+  --chart-cursor: #f1f5f9;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px -6px rgb(15 23 42 / 0.08);
+  --shadow-pop: 0 24px 60px -12px rgb(15 23 42 / 0.3);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0b1220;
+  --foreground: #f1f5f9;
+  --card: #1e293b;
+  --muted: #273449;
+  --muted-foreground: #94a3b8;
+  --border: #334155;
+  --input: #475569;
+  --ring: #2dd4bf;
+  --primary: #14b8a6;
+  --primary-foreground: #04201d;
+  --secondary: #123f3d;
+  --secondary-foreground: #99f6e4;
+  --destructive: #f87171;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --sidebar: #111827;
+  --sidebar-foreground: #cbd5e1;
+  --sidebar-muted: #94a3b8;
+  --sidebar-accent: #123f3d;
+  --brand-from: #2dd4bf;
+  --brand-to: #14b8a6;
+  --on-brand: #04201d;
+  --glow-1: rgb(20 184 166 / 0.12);
+  --glow-2: rgb(59 130 246 / 0.08);
+  --chart-brand: #14b8a6;
+  --chart-grid: #334155;
+  --chart-axis: #94a3b8;
+  --chart-cursor: rgb(255 255 255 / 0.05);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 18px -8px rgb(0 0 0 / 0.5);
+  --shadow-pop: 0 24px 60px -12px rgb(0 0 0 / 0.65);
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+* { border-color: var(--border); }
+html { scroll-behavior: smooth; }
+body {
+  background:
+    radial-gradient(1100px 420px at 85% -10%, var(--glow-1), transparent 60%),
+    radial-gradient(900px 380px at -10% 0%, var(--glow-2), transparent 55%),
+    var(--background);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: rgb(20 184 166 / 0.3); }
+body, .bg-card, .bg-sidebar { transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* Opacity + scale only: dialogs are centred with the separate `translate` property. */
+@keyframes pop-in { from { opacity: 0; scale: 0.96; } to { opacity: 1; scale: 1; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.animate-fade-up { animation: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-fade-in { animation: fade-in 0.2s ease-out both; }
+.animate-pop-in { animation: pop-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up, .animate-fade-in, .animate-pop-in { animation: none; }
+}
