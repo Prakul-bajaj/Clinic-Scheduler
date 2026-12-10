@@ -14,3 +14,4 @@ venv/
 # Supabase CLI scratch (local keys / link state)
 supabase/.temp/
 supabase/.branches/
+*.tsbuildinfo
