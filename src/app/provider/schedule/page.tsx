@@ -22,7 +22,8 @@ export default async function ProviderSchedule({ searchParams }: { searchParams:
   const user = await requireRole("provider");
   if (!user.providerId) notFound();
   const raw = await searchParams;
-  const view: View = raw.view === "week" || raw.view === "range" ? raw.view : "day";
+  // Default to the next 14 days so bookings made for later dates are visible straight away.
+  const view: View = raw.view === "week" || raw.view === "day" ? raw.view : "range";
   const today = todayInClinic();
   const date = dateStr.safeParse(raw.date).success ? raw.date! : today;
 
@@ -46,7 +47,7 @@ export default async function ProviderSchedule({ searchParams }: { searchParams:
 
   return (
     <>
-      <PageHeader title="My schedule" description="Appointments where you are the scheduling or a supporting provider." />
+      <PageHeader title="My schedule" description="Appointments where you are the scheduling or a supporting provider. Showing the next 14 days by default." />
       <ScheduleViewTabs view={view} date={date} from={fromDate} to={toDate} />
       <AppointmentFilters showDates={false} keep={["view", "date", "from", "to"]} />
       <AppointmentsTable
